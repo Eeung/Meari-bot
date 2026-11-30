@@ -16,19 +16,19 @@ const SILENCE_FRAME = Buffer.alloc(PCM_FRAME_BYTES);
 export async function  createWavStream(chunks: Denque<AudioChunk>, endTimestamp: number) {
   if (!chunks.length) return;
 
-  const sorted = [...chunks.toArray()].sort((a, b) => a.timestamp - b.timestamp);
+  const chunkArr = chunks.toArray();
 
-  const decodedFrames: Buffer[] = await decodeWithWorker(chunks);
+  const decodedFrames: Buffer[] = await decodeWithWorker(chunkArr);
 
   const timelineFrames: Buffer[] = [];
 
-  const startTime = sorted[0]!.timestamp;
+  const startTime = chunkArr[0]!.timestamp;
 
   let decodedIndex = 0;
   let currentFrame = 0;
 
-  for (const chunk of sorted) {
-    const targetFrame = Math.round( (chunk.timestamp-startTime)/FRAME_DURATION );
+  for (const chunk of chunkArr) {
+    const targetFrame = Math.floor( (chunk.timestamp-startTime)/FRAME_DURATION );
     while (currentFrame < targetFrame) {
       timelineFrames.push(SILENCE_FRAME);
       currentFrame++;
@@ -62,11 +62,11 @@ export async function  createWavStream(chunks: Denque<AudioChunk>, endTimestamp:
   ]);
 }
 
-function decodeWithWorker(chunks: Denque<AudioChunk>): Promise<Buffer[]> {
+function decodeWithWorker(chunks: AudioChunk[]): Promise<Buffer[]> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(path.resolve('./src/audio/decodeWorker.js'));
 
-    worker.postMessage(chunks.toArray());
+    worker.postMessage(chunks);
 
     worker.on('message', (decoded) => {
       resolve(decoded);

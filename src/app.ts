@@ -43,4 +43,4 @@ client.on('interactionCreate', async (interaction) => {
   await command.execute(interaction);
 });
 
-client.login(process.env.DISCORD_TOKEN);
+client.login(process.env.DISCORD_TEST_TOKEN);

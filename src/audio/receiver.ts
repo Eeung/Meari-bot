@@ -36,12 +36,12 @@ export class VoiceReceiverManager {
     printLog("Listening started",`${guild.name}(${guild.id})`);
 
     const me = await GlobalVar.getMe(guild);
-    await me.setNickname('🟡 메아리');
+    await me.setNickname('🟡 메아리_Dev');
   }
 
   static async stopListening(receiver: VoiceReceiver, guild: Guild) {
     const me = await GlobalVar.getMe(guild);
-    await me.setNickname('⚪ 메아리');
+    await me.setNickname('⚪ 메아리_Dev');
     const handler = this.speakingListeners.get(guild.id);
     if (handler)
       receiver.speaking.off('start', handler);

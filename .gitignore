@@ -3,5 +3,8 @@ todo
 recordings/
 logs/
 dist/
+data/
 node_modules/
 node_modules/.package-lock.json
+src/deploy-commands.ts
+report/
